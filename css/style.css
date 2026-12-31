@@ -211,6 +211,8 @@ body :not(.ready) > .stage > .arrow { display: none; }
 .social a:hover { background: var(--ink); color: var(--blush); }
 .social svg { width: 24px; height: 24px; fill: currentColor; }
 
+.footer-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
 /* ---- Privacy policy ---- */
 .policy-page { padding: 40px 16px 80px; }
 .actsan-policy {
