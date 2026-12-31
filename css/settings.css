@@ -41,6 +41,9 @@
   --mascot-x: 59%;
   --mascot-y: 56px;
 
+  /* --- Waves between About and the footer -------------------------------- */
+  --footer-waves-height: clamp(130px, 14vw, 240px);
+
   /* --- Brand colours ------------------------------------------------------ */
   --pink: #ef2e9c;
   --plum: #5a1f5c;

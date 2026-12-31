@@ -32,6 +32,7 @@ img { display: block; max-width: 100%; height: auto; }
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 0 var(--edge); background: var(--pink);
 }
+.header-waves { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: .6; }
 .brand { display: flex; align-items: flex-start; gap: 16px; height: 100%; }
 .brand img { position: relative; width: auto; max-width: none; }
 /* 0.575 = how far down the drawing the right tip of the hood is: it sits on the bar's bottom edge. */
@@ -178,14 +179,16 @@ body :not(.ready) > .stage > .arrow { display: none; }
 
 /* ---- About ---- */
 .about {
-  background: var(--plum); color: var(--white); padding: 150px var(--edge) 110px;
+  position: relative; background: var(--plum); color: var(--white); padding: 150px var(--edge) calc(var(--footer-waves-height) + 40px);
   clip-path: polygon(0 0, 62% 56px, 100% 0, 100% 100%, 0 100%); margin-top: -56px;
 }
+.footer-waves { position: absolute; left: 0; bottom: -1px; width: 100%; height: var(--footer-waves-height); }
 .about .section-title { color: var(--blush); }
 .about p { max-width: 34em; margin-top: 18px; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.5; }
 
 /* ---- Footer ---- */
 .footer {
+  position: relative; margin-top: -1px; /* closes the seam under the waves */
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px;
   padding: 32px var(--edge); background: var(--blush); font-size: 16px;
 }
@@ -243,7 +246,7 @@ body :not(.ready) > .stage > .arrow { display: none; }
   .publishing { padding: 56px var(--edge) 104px; }
   .services { margin-bottom: 48px; }
   .contacts dd { font-size: min(22px, 5.6vw); }
-  .about { padding: 110px var(--edge) 72px; }
+  .about { padding: 110px var(--edge) calc(var(--footer-waves-height) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
