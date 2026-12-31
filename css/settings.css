@@ -1,0 +1,67 @@
+/* ==========================================================================
+   SETTINGS: move and resize things here. Nothing else needs to be touched.
+
+   - x = distance from the LEFT edge.  Bigger number = further right.
+   - y = distance from the TOP edge.   Bigger number = further down.
+   - Save the file and reload the page to see the change.
+
+   To move the logo or button of ONE game only, use js/games.js instead.
+   ========================================================================== */
+
+:root {
+  /* --- Header (all pages) ------------------------------------------------ */
+  --header-height: 76px;
+  --header-logo-size: 116px;      /* Sun. Her hood tip stays on the bar's edge */
+  --header-logo-x: 0px;           /* nudge right (or left with -10px)        */
+  --header-logo-y: 0px;           /* nudge down  (or up with -10px)          */
+  --header-name-size: 46px;       /* height of the "ACTSAN Games" lettering   */
+  --header-menu-gap: 36px;        /* space between Games / Publishing / About */
+
+  /* --- Hero: every game, unless js/games.js says otherwise --------------- */
+  --hero-height: 70vh;            /* 100vh = full screen height              */
+  --game-logo-x: 6%;
+  --game-logo-y: 26%;
+  --game-logo-width: 34%;         /* % of the hero width                     */
+  --game-logo-max-height: 42%;    /* keeps tall logos off the button         */
+  --game-button-x: 6%;
+  --game-button-y: 74%;
+  --game-button-text-size: clamp(16px, 1.9vw, 24px);
+
+  /* --- Publishing section ------------------------------------------------ */
+  --services-text-size: clamp(36px, 5vw, 96px);   /* MARKETING, PR, PORTS... */
+  --mascot-size: min(25vw, 380px);                /* width of full-body Sun  */
+  --mascot-x: 59%;
+  --mascot-y: 56px;
+
+  /* --- Brand colours ------------------------------------------------------ */
+  --pink: #ef2e9c;
+  --plum: #5a1f5c;
+  --blush: #ffa6b3;
+  --red: #ff1f3f;
+  --ink: #17061a;
+  --white: #ffffff;
+}
+
+/* --- Phones: the same settings, used when the screen is up to 700px wide -- */
+@media (max-width: 700px) {
+  :root {
+    --header-height: 64px;
+    --header-logo-size: min(94px, 22vw);
+    --header-name-size: 34px;
+    --header-menu-gap: 3.4vw;
+
+    --hero-height: 72vh;
+    --game-logo-x: 6%;
+    --game-logo-y: 46%;
+    --game-logo-width: 72%;
+    --game-logo-max-height: 24%;
+    --game-button-x: 6%;
+    --game-button-y: 73%;
+    --game-button-text-size: min(20px, 4.9vw);
+
+    --services-text-size: 6.9vw;
+    --mascot-size: 29vw;
+    --mascot-x: 67%;
+    --mascot-y: 84px;
+  }
+}

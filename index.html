@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ΛCTSΛN Games | Indie game publisher</title>
+<meta name="description" content="We bring your title to the global market through strategy and technical execution. Our five pillars: marketing, PR, console porting, QA and Localization.">
+<link rel="canonical" href="https://actsangames.com/">
+<meta name="theme-color" content="#ef2e9c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ACTSAN Games">
+<meta property="og:title" content="ΛCTSΛN Games">
+<meta property="og:description" content="We bring your title to the global market through strategy and technical execution. Our five pillars: marketing, PR, console porting, QA and Localization.">
+<meta property="og:url" content="https://actsangames.com/">
+<meta property="og:image" content="https://actsangames.com/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ΛCTSΛN Games">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Comfortaa-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#games">Skip to games</a>
+
+<header class="header">
+  <a class="brand" href="./" aria-label="ACTSAN Games, home">
+    <img class="brand-mark" src="assets/logo-mark.webp" width="900" height="996" alt="">
+    <img class="brand-name" src="assets/logo-wordmark.webp" width="600" height="232" alt="">
+  </a>
+  <nav class="menu" aria-label="Main">
+    <a href="#games">Games</a>
+    <a href="#publishing">Publishing</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="hidden">ACTSAN Games</h1>
+
+  <!-- The games come from js/games.js -->
+  <section class="hero" id="featured" aria-roledescription="carousel" aria-label="Featured games">
+    <div class="stage">
+      <div class="controls">
+        <button class="prev" type="button" aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button>
+        <button class="next" type="button" aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button>
+        <button class="toggle" type="button">Pause video</button>
+      </div>
+    </div>
+    <div class="tabs" role="group" aria-label="Choose a game"></div>
+    <p class="status hidden" aria-live="polite"></p>
+  </section>
+
+  <section class="games" id="games" aria-labelledby="games-title">
+    <h2 class="section-title" id="games-title">Games</h2>
+    <ul class="game-list"></ul>
+    <noscript>
+      <ul class="no-script">
+        <li><a href="https://store.steampowered.com/app/4163950/Untarctica/">Untarctica: demo out now on Steam</a></li>
+        <li><a href="https://store.steampowered.com/app/5191100/Everlume/">Everlume: wishlist now on Steam</a></li>
+        <li><a href="https://store.steampowered.com/app/3688510/Ruling_Horsestown/">Horsestown: wishlist now on Steam</a></li>
+        <li><a href="https://store.steampowered.com/app/3367640/Honk_Havoc/">Honk Havoc: wishlist now on Steam</a></li>
+        <li><a href="https://store.steampowered.com/app/5774480/Rod_Hand/">Rod Hand: wishlist now on Steam</a></li>
+        <li><a href="https://store.steampowered.com/app/5221730/Malleus/">Malleus: wishlist now on Steam</a></li>
+      </ul>
+    </noscript>
+  </section>
+
+  <section class="publishing" id="publishing" aria-labelledby="publishing-title">
+    <img class="mascot" src="assets/sun-presenting.webp" width="900" height="1418" alt="" loading="lazy">
+    <h2 class="section-title" id="publishing-title">Publishing</h2>
+    <ul class="services">
+      <li>MARKETING</li>
+      <li>PR</li>
+      <li>PORTS</li>
+      <li>QA</li>
+      <li>LOCALIZATION</li>
+    </ul>
+    <dl class="contacts">
+      <div><dt>Come talk to us:</dt><dd><a href="mailto:hello@actsangames.com">hello@actsangames.com</a></dd></div>
+      <div><dt>Show us your game:</dt><dd><a href="mailto:pitch@actsangames.com">pitch@actsangames.com</a></dd></div>
+      <div><dt>Ask what we are working on:</dt><dd><a href="mailto:press@actsangames.com">press@actsangames.com</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title">About</h2>
+    <p>ΛCTSΛN Games brings your title to the global market through strategy and technical execution. We focus on five core pillars: marketing, PR, console porting, QA and localization. Our goal is to scale your project by handling the entire post-creation journey, allowing you to focus on what matters most: the game.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 ACTSAN Games. All rights reserved.</p>
+  <a href="privacy-policy">Privacy Policy</a>
+</footer>
+
+<script src="js/games.js"></script>
+<script src="js/carousel.js"></script>
+</body>
+</html>

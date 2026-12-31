@@ -1,0 +1,9 @@
+.actsan-policy { max-width: 800px; margin: 40px auto; padding: 32px 24px; box-sizing: border-box; background: #fff; color: #222; font: 16px/1.6 Arial, sans-serif; text-align: left; border-radius: 8px; }
+.actsan-policy h1, .actsan-policy h2, .actsan-policy h3 { color: #111; font-family: inherit; line-height: 1.3; margin: 1.5em 0 0.5em; text-transform: none; }
+.actsan-policy h1 { font-size: 28px; margin-top: 0; }
+.actsan-policy h2 { font-size: 21px; }
+.actsan-policy h3 { font-size: 18px; }
+.actsan-policy p, .actsan-policy li { color: #222; font-size: 16px; margin: 0 0 0.7em; }
+.actsan-policy ul { list-style: disc; margin: 0 0 1em; padding-left: 24px; }
+.actsan-policy a { color: #0b57d0; text-decoration: underline; overflow-wrap: anywhere; }
+.actsan-policy hr { margin: 48px 0; border: 0; border-top: 1px solid #ccc; }
