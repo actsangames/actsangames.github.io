@@ -18,6 +18,7 @@
   let current = -1;
   let video = null;
   let onScreen = true;
+  let finishSwipe = null; // set while a swipe glides into place
 
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -127,12 +128,20 @@
     });
   }
 
+  function updateToggle() {
+    toggle.setAttribute("aria-label", wantVideo ? "Pause video" : "Play video");
+    hero.classList.toggle("paused", !wantVideo);
+  }
+
   function setVideo(on) {
     wantVideo = on;
-    toggle.textContent = on ? "Pause video" : "Play video";
+    updateToggle();
     if (on) play();
     else if (video && video.error) removeVideo();
-    else if (video) video.pause();
+    else if (video) {
+      video.pause();
+      video.classList.remove("playing"); // fades to the key art
+    }
   }
 
   new IntersectionObserver(([entry]) => {
@@ -143,8 +152,17 @@
 
   /* ---- Moving between games ---- */
 
+  const wrap = (index) => (index + games.length) % games.length;
+
+  function loadPictures(index) {
+    const { poster, logo } = slides[index];
+    if (!poster.src) poster.src = games[index].art;
+    if (!logo.src) logo.src = games[index].logo;
+  }
+
   function show(index) {
-    const next = (index + games.length) % games.length;
+    if (finishSwipe) finishSwipe();
+    const next = wrap(index);
     if (next === current) return;
     const old = slides[current];
     const keepFocus = old && old.slide.contains(document.activeElement);
@@ -156,9 +174,8 @@
     }
     removeVideo();
     current = next;
-    const { slide, poster, logo, link, tab } = slides[current];
-    if (!poster.src) poster.src = games[current].art;
-    if (!logo.src) logo.src = games[current].logo;
+    const { slide, link, tab } = slides[current];
+    loadPictures(current);
     slide.classList.add("active");
     slide.inert = false;
     tab.setAttribute("aria-current", "true");
@@ -178,19 +195,83 @@
     event.preventDefault();
   });
 
-  let touch = null;
-  stage.addEventListener("touchstart", (event) => {
-    touch = event.touches.length === 1 ? event.touches[0] : null;
-  }, { passive: true });
-  stage.addEventListener("touchend", (event) => {
-    if (!touch) return;
-    const dx = event.changedTouches[0].clientX - touch.clientX;
-    const dy = event.changedTouches[0].clientY - touch.clientY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
-    touch = null;
-  }, { passive: true });
+  /* ---- Swiping: the slides follow the finger ---- */
 
-  toggle.textContent = wantVideo ? "Pause video" : "Play video";
+  let swipe = null;
+  let swiped = false;
+
+  const move = (index, x) => (slides[index].slide.style.transform = `translateX(${x}px)`);
+  function putAway(index) {
+    slides[index].slide.classList.remove("beside");
+    slides[index].slide.style.transform = "";
+  }
+
+  stage.addEventListener("pointerdown", (event) => {
+    swiped = false;
+    if (event.pointerType === "mouse" || !event.isPrimary || event.target.closest("button")) return;
+    if (finishSwipe) finishSwipe();
+    loadPictures(wrap(current - 1));
+    loadPictures(wrap(current + 1));
+    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, dx: 0, side: -1, width: stage.clientWidth };
+  });
+
+  stage.addEventListener("pointermove", (event) => {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const dx = event.clientX - swipe.x;
+    if (!swiped) {
+      const dy = Math.abs(event.clientY - swipe.y);
+      if (Math.max(Math.abs(dx), dy) < 8) return;
+      if (dy > Math.abs(dx)) return void (swipe = null); // scrolling the page
+      swiped = true;
+      stage.classList.add("dragging");
+    }
+    const side = wrap(current + (dx < 0 ? 1 : -1));
+    if (side !== swipe.side && swipe.side >= 0) putAway(swipe.side);
+    swipe.side = side;
+    swipe.dx = dx;
+    slides[side].slide.classList.add("beside");
+    move(current, dx);
+    move(side, dx + (dx < 0 ? swipe.width : -swipe.width));
+  });
+
+  function endSwipe(event) {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const { dx, side, width, time } = swipe;
+    swipe = null;
+    if (side < 0) return;
+    const from = current;
+    const quick = event.timeStamp - time < 300 && Math.abs(dx) > 30;
+    const change = event.type === "pointerup" && (quick || Math.abs(dx) > width * 0.22);
+    const direction = dx < 0 ? -1 : 1;
+
+    stage.classList.replace("dragging", "settling");
+    move(from, change ? direction * width : 0);
+    move(side, change ? 0 : -direction * width);
+
+    const timer = setTimeout(() => finishSwipe(), 290);
+    finishSwipe = () => {
+      clearTimeout(timer);
+      finishSwipe = null;
+      stage.classList.replace("settling", "instant");
+      putAway(from);
+      putAway(side);
+      if (change) show(side);
+      void stage.offsetWidth; // apply without animating
+      stage.classList.remove("instant");
+    };
+  }
+  stage.addEventListener("pointerup", endSwipe);
+  stage.addEventListener("pointercancel", endSwipe);
+
+  // A swipe that starts on a button must not open its link.
+  stage.addEventListener("click", (event) => {
+    if (!swiped) return;
+    swiped = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  updateToggle();
   hero.classList.add("ready");
   show(0);
 })();

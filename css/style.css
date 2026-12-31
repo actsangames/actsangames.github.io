@@ -60,8 +60,9 @@ img { display: block; max-width: 100%; height: auto; }
 .media, .poster, .video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .poster, .video { object-fit: cover; }
 .poster { object-position: var(--focus, 50% 50%); }
-.video { opacity: 0; transition: opacity .7s; }
-.video.playing { opacity: 1; }
+/* Pausing fades slowly to the key art; playing fades back in faster. */
+.video { opacity: 0; transition: opacity 1.4s ease-in-out; }
+.video.playing { opacity: 1; transition-duration: .7s; }
 .media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(23 6 26 / .8)); }
 
 .game-logo {
@@ -92,14 +93,26 @@ img { display: block; max-width: 100%; height: auto; }
 .trailer-button { min-height: 48px; padding: 0 1.1em; background: rgb(23 6 26 / .82); color: var(--white); font: 600 18px/1 var(--display); }
 .trailer-button:hover { background: var(--white); color: var(--ink); }
 
-.controls { position: absolute; right: var(--edge); top: 24px; z-index: 2; display: none; gap: 6px; }
-.ready .controls { display: flex; }
-.controls button {
-  min-width: 48px; height: 48px; padding: 0 14px; border: 0; cursor: pointer;
-  background: rgb(23 6 26 / .82); color: var(--white); font: 600 15px/1 var(--body);
+.arrow, .toggle {
+  position: absolute; z-index: 2; display: none; place-items: center; padding: 0; border: 0; cursor: pointer;
+  background: rgb(23 6 26 / .72); color: var(--white); transition: background-color .15s, color .15s;
 }
-.controls button:hover { background: var(--white); color: var(--ink); }
-.controls svg { display: block; margin: auto; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; }
+.ready .arrow, .ready .toggle { display: grid; }
+.arrow:hover, .toggle:hover { background: var(--pink); color: var(--ink); }
+.arrow:focus-visible, .toggle:focus-visible { outline-offset: -5px; }
+.arrow { top: var(--arrow-y); width: var(--arrow-width); height: 84px; transform: translateY(-50%); }
+.prev { left: 0; }
+.next { right: 0; }
+.arrow svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; }
+.toggle { right: var(--pause-right); bottom: var(--pause-bottom); width: 52px; height: 52px; border-radius: 50%; }
+.toggle svg { width: 24px; height: 24px; fill: currentColor; }
+.icon-play, .paused .icon-pause { display: none; }
+.paused .icon-play { display: inline; }
+
+/* While a finger drags, and while the slides glide into place afterwards */
+.dragging .slide, .instant .slide { transition: none; }
+.settling .slide { transition: transform .28s ease-out; }
+.slide.beside { opacity: 1; visibility: visible; }
 
 /* Thumbnails that choose the game */
 .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; padding: 16px var(--edge) 8px; }
@@ -189,7 +202,6 @@ img { display: block; max-width: 100%; height: auto; }
     --button-x: var(--phone-button-x, var(--game-button-x));
     --button-y: var(--phone-button-y, var(--game-button-y));
   }
-  .controls { top: 14px; }
   .media::after { background: linear-gradient(transparent 25%, rgb(23 6 26 / .94) 82%); }
   .actions { flex-direction: column; align-items: flex-start; gap: 6px; }
   .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
