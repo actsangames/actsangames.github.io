@@ -193,6 +193,13 @@ body :not(.ready) > .stage > .arrow { display: none; }
   padding: 32px var(--edge); background: var(--blush); font-size: 16px;
 }
 
+.social { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-bottom: 14px; }
+.social p { font: 700 clamp(20px, 2vw, 28px)/1.2 var(--display); }
+.social ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 0 -10px; padding: 0; list-style: none; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); transition: background-color .15s, color .15s; }
+.social a:hover { background: var(--ink); color: var(--blush); }
+.social svg { width: 24px; height: 24px; fill: currentColor; }
+
 /* ---- Privacy policy ---- */
 .policy-page { padding: 40px 16px 80px; }
 .actsan-policy {
@@ -220,6 +227,8 @@ body :not(.ready) > .stage > .arrow { display: none; }
   body { font-size: 17px; }
   .brand { gap: 10px; }
   .brand-name { display: none; }
+  .social ul { gap: 0; }
+  .social a { width: min(44px, 11.6vw); }
   .menu a { font-size: min(16px, 3.6vw); }
   .slide {
     --logo-x: var(--phone-logo-x, var(--game-logo-x));
