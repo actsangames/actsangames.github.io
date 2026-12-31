@@ -42,9 +42,15 @@ img { display: block; max-width: 100%; height: auto; }
 /* 0.575 = how far down the drawing the right tip of the hood is: it sits on the bar's bottom edge. */
 .brand-mark { height: var(--header-logo-size); margin-top: calc(var(--header-height) - var(--header-logo-size) * 0.575); transform: translate(var(--header-logo-x), var(--header-logo-y)); }
 .brand-name { height: var(--header-name-size); margin-top: calc((var(--header-height) - var(--header-name-size)) / 2); }
-.menu { display: flex; gap: var(--header-menu-gap); }
+.menu { display: flex; gap: var(--header-menu-gap); margin-left: auto; }
 .menu a { padding: 10px 0; font: 700 20px/1.2 var(--display); text-transform: uppercase; text-decoration: none; }
 .menu a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Social icons after a dividing line. Where they don't fit, the footer shows them instead. */
+.header-social { display: flex; margin: 0 -8px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--ink); list-style: none; }
+.header-social a { display: grid; place-items: center; width: 36px; height: 40px; color: var(--ink); transition: background-color .15s, color .15s; }
+.header-social a:hover { background: var(--ink); color: var(--pink); }
+.header-social svg { width: 20px; height: 20px; fill: currentColor; }
 
 /* ---- Hero ---- */
 .hero, .games { background: var(--ink); color: var(--white); }
@@ -221,6 +227,14 @@ body :not(.ready) > .stage > .arrow { display: none; }
 .actsan-policy a { color: #a3126a; overflow-wrap: anywhere; }
 .actsan-policy hr { margin: 64px 0; border: 0; border-top: 2px solid var(--blush); }
 .actsan-policy section { scroll-margin-top: var(--header-height); }
+
+@media (max-width: 1250px) {
+  .menu { gap: min(var(--header-menu-gap), 24px); }
+  .header-social { padding-left: 10px; }
+  .header-social a { width: 32px; }
+}
+@media (min-width: 941px) { .social { display: none; } }
+@media (max-width: 940px) { .header-social { display: none; } }
 
 @media (max-width: 900px) {
   .contacts { grid-template-columns: 1fr; gap: 22px; }
