@@ -11,6 +11,7 @@
 :root {
   /* --- Header (all pages) ------------------------------------------------ */
   --header-height: 76px;
+  --header-wave-height: 40px;     /* how far the wavy edge hangs down        */
   --header-logo-size: 116px;      /* Sun. Her hood tip stays on the bar's edge */
   --header-logo-x: 0px;           /* nudge right (or left with -10px)        */
   --header-logo-y: 0px;           /* nudge down  (or up with -10px)          */
@@ -57,6 +58,7 @@
 @media (max-width: 700px) {
   :root {
     --header-height: 64px;
+    --header-wave-height: 26px;
     --header-logo-size: min(94px, 22vw);
     --header-name-size: 34px;
     --header-menu-gap: 3.4vw;

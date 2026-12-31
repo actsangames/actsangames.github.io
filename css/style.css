@@ -32,7 +32,11 @@ img { display: block; max-width: 100%; height: auto; }
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 0 var(--edge); background: var(--pink);
 }
-.header-waves { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: .6; }
+/* The wavy bottom edge hangs below the bar. */
+.header::after {
+  content: ""; position: absolute; z-index: -1; left: 0; top: calc(100% - var(--header-wave-height) / 11); width: 100%; height: var(--header-wave-height);
+  background: url("../assets/waves-header.svg") 0 0 / 100% 100% no-repeat; pointer-events: none;
+}
 .brand { display: flex; align-items: flex-start; gap: 16px; height: 100%; }
 .brand img { position: relative; width: auto; max-width: none; }
 /* 0.575 = how far down the drawing the right tip of the hood is: it sits on the bar's bottom edge. */
@@ -132,10 +136,10 @@ body :not(.ready) > .stage > .arrow { display: none; }
 /* ---- Games ---- */
 /* ---- Showcase banner: the whole banner opens the link ---- */
 .showcase { position: relative; padding-left: var(--edge); display: var(--showcase-display); grid-template-columns: 1fr var(--showcase-art-width); align-items: center; isolation: isolate; color: var(--white);
-  background: radial-gradient(ellipse at 38% 45%, #571245 0%, #38123c 55%, #210c28 100%);
+  background: #38123c;
 }
 /* Fills the text's side of the banner, out to the screen edge */
-.waves { position: absolute; z-index: -1; inset: 0; grid-area: 1 / auto / auto / 2; width: 100%; height: 100%; opacity: .78; /* keeps the text readable */ }
+.showcase::before { content: ""; position: absolute; z-index: -1; inset: 0; grid-area: 1 / auto / auto / 2; width: 100%; height: 100%; background: url("../assets/waves-banner.svg") 0 0 / 100% 100% no-repeat; }
 .showcase-text { z-index: 1; padding: 32px 40px 32px 0; }
 .showcase h2 { font: 700 clamp(30px, 4vw, 68px)/1.12 var(--display); text-wrap: balance; }
 .showcase p { margin: 16px 0 28px; font-size: clamp(17px, 1.5vw, 24px); line-height: 1.4; text-wrap: balance; }
@@ -182,7 +186,7 @@ body :not(.ready) > .stage > .arrow { display: none; }
   position: relative; background: var(--plum); color: var(--white); padding: 150px var(--edge) calc(var(--footer-waves-height) + 40px);
   clip-path: polygon(0 0, 62% 56px, 100% 0, 100% 100%, 0 100%); margin-top: -56px;
 }
-.footer-waves { position: absolute; left: 0; bottom: -1px; width: 100%; height: var(--footer-waves-height); }
+.about::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: var(--footer-waves-height); background: url("../assets/waves-footer.svg") 0 0 / 100% 100% no-repeat; }
 .about .section-title { color: var(--blush); }
 .about p { max-width: 34em; margin-top: 18px; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.5; }
 
@@ -244,7 +248,7 @@ body :not(.ready) > .stage > .arrow { display: none; }
   .tab { font-size: min(15px, 3.7vw); }
   .tab span { padding: 6px 4px; }
   .showcase { grid-template-columns: 1fr; padding-left: 0; }
-  .waves { grid-area: 2 / auto / auto / auto; }
+  .showcase::before { grid-area: 2 / auto / auto / auto; }
   .showcase-text { grid-row: 2; }
   .showcase-art { grid-row: 1; height: auto; min-height: 0; }
   .showcase-text { padding: 26px var(--edge) 36px; }
