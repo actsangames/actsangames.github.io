@@ -3,7 +3,12 @@
 (() => {
   "use strict";
 
-  const games = window.GAMES;
+  const portuguese = document.documentElement.lang.startsWith("pt");
+  const TEXT = portuguese
+    ? { newTab: "abre em nova aba", of: "de", steam: "na Steam", youtube: "no YouTube", trailer: "Ver trailer", pause: "Pausar vídeo", play: "Reproduzir vídeo" }
+    : { newTab: "opens in a new tab", of: "of", steam: "on Steam", youtube: "on YouTube", trailer: "Watch trailer", pause: "Pause video", play: "Play video" };
+
+  const games = window.GAMES.map((game) => ({ ...game, button: (portuguese && game.buttonPt) || game.button }));
   const hero = document.getElementById("featured");
   const stage = hero.querySelector(".stage");
   const tabs = hero.querySelector(".tabs");
@@ -35,7 +40,7 @@
     link.href = href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.setAttribute("aria-label", `${label} (opens in a new tab)`);
+    link.setAttribute("aria-label", `${label} (${TEXT.newTab})`);
     return link;
   };
 
@@ -49,7 +54,7 @@
   const slides = games.map((game, i) => {
     const slide = make("div", "slide");
     slide.setAttribute("role", "group");
-    slide.setAttribute("aria-label", `${game.name}, ${i + 1} of ${games.length}`);
+    slide.setAttribute("aria-label", `${game.name}, ${i + 1} ${TEXT.of} ${games.length}`);
     slide.inert = true;
     slide.style.setProperty("--focus", game.focus);
     for (const screen of ["desktop", "phone"]) {
@@ -67,9 +72,9 @@
     title.append(logo);
 
     const actions = make("div", "actions");
-    const link = newTab(make("a", "game-button", game.button), game.steam, `${game.button} ${game.name} on Steam`);
+    const link = newTab(make("a", "game-button", game.button), game.steam, `${game.button} ${game.name} ${TEXT.steam}`);
     link.append(make("span", "steam"));
-    const trailer = newTab(make("a", "trailer-button", "Watch trailer"), game.trailer, `Watch trailer: ${game.name} on YouTube`);
+    const trailer = newTab(make("a", "trailer-button", TEXT.trailer), game.trailer, `${TEXT.trailer}: ${game.name} ${TEXT.youtube}`);
     const toggle = make("button", "toggle");
     toggle.type = "button";
     toggle.innerHTML = PAUSE_ICONS;
@@ -88,7 +93,7 @@
     tab.addEventListener("click", () => show(i));
     tabs.append(tab);
 
-    const card = newTab(make("a", "card"), game.steam, `${game.name}: ${game.button} on Steam`);
+    const card = newTab(make("a", "card"), game.steam, `${game.name}: ${game.button} ${TEXT.steam}`);
     card.style.setProperty("--focus", game.focus);
     const cardArt = picture("card-art");
     const cardLogo = picture("card-logo");
@@ -136,7 +141,7 @@
   }
 
   function updateToggle() {
-    for (const { toggle } of slides) toggle.setAttribute("aria-label", wantVideo ? "Pause video" : "Play video");
+    for (const { toggle } of slides) toggle.setAttribute("aria-label", wantVideo ? TEXT.pause : TEXT.play);
     hero.classList.toggle("paused", !wantVideo);
   }
 
@@ -178,7 +183,7 @@
       old.slide.classList.remove("active");
       old.slide.inert = true;
       old.tab.removeAttribute("aria-current");
-      status.textContent = `${games[next].name}, ${next + 1} of ${games.length}`;
+      status.textContent = `${games[next].name}, ${next + 1} ${TEXT.of} ${games.length}`;
     }
     removeVideo();
     current = next;

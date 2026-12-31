@@ -52,7 +52,13 @@ img { display: block; max-width: 100%; height: auto; }
 .header-social a:hover { background: var(--ink); color: var(--pink); }
 .header-social svg { width: 20px; height: 20px; fill: currentColor; }
 
+/* Link to the other language: in the header, or over the hero on small screens */
+.language { padding: 10px 0 10px 14px; margin-left: -2px; border-left: 2px solid var(--ink); font: 700 18px/1.1 var(--display); text-decoration: none; }
+.header .language:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.language-phone { display: none; }
+
 /* ---- Hero ---- */
+.hero { position: relative; }
 .hero, .games { background: var(--ink); color: var(--white); }
 .hero :focus-visible, .games :focus-visible { outline-color: var(--white); }
 .stage { position: relative; height: var(--hero-height); min-height: 460px; overflow: hidden; touch-action: pan-y; }
@@ -231,12 +237,20 @@ body :not(.ready) > .stage > .arrow { display: none; }
 .actsan-policy section { scroll-margin-top: var(--header-height); }
 
 @media (max-width: 1250px) {
-  .menu { gap: min(var(--header-menu-gap), 24px); }
+  .menu { gap: min(var(--header-menu-gap), 20px); }
   .header-social { padding-left: 10px; }
-  .header-social a { width: 32px; }
+  .header-social a { width: 30px; }
+  .header { gap: 16px; }
+  .language { padding-left: 10px; }
 }
-@media (min-width: 941px) { .social { display: none; } }
-@media (max-width: 940px) { .header-social { display: none; } }
+@media (min-width: 1001px) { .social { display: none; } }
+@media (max-width: 1000px) {
+  .header-social, .header .language { display: none; }
+  .language-phone {
+    display: grid; place-items: center; position: absolute; z-index: 3; top: calc(var(--header-wave-height) + 8px); right: var(--edge);
+    width: 48px; height: 44px; margin: 0; padding: 0; border: 0; background: rgb(23 6 26 / .72); color: var(--white);
+  }
+}
 
 @media (max-width: 900px) {
   .contacts { grid-template-columns: 1fr; gap: 22px; }

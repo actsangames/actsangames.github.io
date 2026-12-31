@@ -3,6 +3,7 @@
 
    name      Game name.
    button    Text on the button.
+   buttonPt  The same, on the Portuguese page.
    steam     Link the button opens.
    trailer   Link for "Watch trailer".
    logo      Game logo (transparent WebP or PNG, trimmed to its edges).
@@ -28,6 +29,7 @@ window.GAMES = [
   {
     name: "Untarctica",
     button: "DEMO OUT NOW!",
+    buttonPt: "JOGUE A DEMO!",
     steam: "https://store.steampowered.com/app/4163950/Untarctica/",
     trailer: "https://www.youtube.com/watch?v=lyF83unql70",
     logo: "assets/games/untarctica-logo.webp",
@@ -41,6 +43,7 @@ window.GAMES = [
   {
     name: "Everlume",
     button: "WISHLIST NOW!",
+    buttonPt: "LISTA DE DESEJOS",
     steam: "https://store.steampowered.com/app/5191100/Everlume/",
     trailer: "https://www.youtube.com/watch?v=Lo0byxcdPDo",
     logo: "assets/games/everlume-logo.webp",
@@ -54,6 +57,7 @@ window.GAMES = [
   {
     name: "Horsestown",
     button: "WISHLIST NOW!",
+    buttonPt: "LISTA DE DESEJOS",
     steam: "https://store.steampowered.com/app/3688510/Ruling_Horsestown/",
     trailer: "https://www.youtube.com/watch?v=Epb372EHNvo",
     logo: "assets/games/horsestown-logo.webp",
@@ -67,6 +71,7 @@ window.GAMES = [
   {
     name: "Honk Havoc",
     button: "WISHLIST NOW!",
+    buttonPt: "LISTA DE DESEJOS",
     steam: "https://store.steampowered.com/app/3367640/Honk_Havoc/",
     trailer: "https://www.youtube.com/watch?v=gq12vQ4UlmI",
     logo: "assets/games/honk-havoc-logo.webp",
@@ -80,6 +85,7 @@ window.GAMES = [
   {
     name: "Rod Hand",
     button: "WISHLIST NOW!",
+    buttonPt: "LISTA DE DESEJOS",
     steam: "https://store.steampowered.com/app/5774480/Rod_Hand/",
     trailer: "https://www.youtube.com/watch?v=Z-BLJCkwdq8",
     logo: "assets/games/rod-hand-logo.webp",
@@ -93,6 +99,7 @@ window.GAMES = [
   {
     name: "Malleus",
     button: "WISHLIST NOW!",
+    buttonPt: "LISTA DE DESEJOS",
     steam: "https://store.steampowered.com/app/5221730/Malleus/",
     trailer: "https://www.youtube.com/watch?v=qk9MgiTbhNI",
     logo: "assets/games/malleus-logo.webp",
