@@ -31,6 +31,10 @@
   --arrow-y: 50%;                 /* height of the side arrows               */
   --arrow-width: clamp(40px, 4.6vw, 60px);
 
+  /* --- Showcase banner --------------------------------------------------- */
+  --showcase-display: grid;       /* none = hide the banner                  */
+  --showcase-art-width: 50%;      /* share of the width the picture takes    */
+
   /* --- Publishing section ------------------------------------------------ */
   --services-text-size: clamp(36px, 5vw, 96px);   /* MARKETING, PR, PORTS... */
   --mascot-size: min(25vw, 380px);                /* width of full-body Sun  */
