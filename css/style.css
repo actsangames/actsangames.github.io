@@ -52,9 +52,17 @@ img { display: block; max-width: 100%; height: auto; }
 .header-social a:hover { background: var(--ink); color: var(--pink); }
 .header-social svg { width: 20px; height: 20px; fill: currentColor; }
 
-/* Link to the other language: in the header, or over the hero on small screens */
-.language { padding: 10px 0 10px 14px; margin-left: -2px; border-left: 2px solid var(--ink); font: 700 18px/1.1 var(--display); text-decoration: none; }
-.header .language:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+/* Flag of the current language; opens the list. In the header, or over the hero on small screens */
+.language { position: relative; margin-left: -2px; padding-left: 10px; border-left: 2px solid var(--ink); }
+.language summary { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 4px; cursor: pointer; list-style: none; }
+.language summary::-webkit-details-marker { display: none; }
+.language summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.language[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.language img { flex: none; width: 27px; max-width: none; height: 18px; }
+.language ul { position: absolute; right: 0; width: max-content; top: calc(100% + 6px); margin: 0; padding: 6px; background: var(--ink); list-style: none; }
+.language li a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px 0 12px; color: var(--white); font: 700 17px/1 var(--display); white-space: nowrap; text-decoration: none; }
+.language li a:hover, .language li a[aria-current] { background: var(--pink); color: var(--ink); }
+.language li a:focus-visible { outline-color: var(--white); outline-offset: -4px; }
 .language-phone { display: none; }
 
 /* ---- Hero ---- */
@@ -241,15 +249,17 @@ body :not(.ready) > .stage > .arrow { display: none; }
   .header-social { padding-left: 10px; }
   .header-social a { width: 30px; }
   .header { gap: 16px; }
-  .language { padding-left: 10px; }
+  .language { padding-left: 6px; }
+  .language summary img { width: 24px; height: 16px; }
 }
 @media (min-width: 1001px) { .social { display: none; } }
 @media (max-width: 1000px) {
   .header-social, .header .language { display: none; }
   .language-phone {
-    display: grid; place-items: center; position: absolute; z-index: 3; top: calc(var(--header-wave-height) + 8px); right: var(--edge);
-    width: 48px; height: 44px; margin: 0; padding: 0; border: 0; background: rgb(23 6 26 / .72); color: var(--white);
+    display: block; position: absolute; z-index: 3; top: calc(var(--header-wave-height) + 8px); right: var(--edge);
+    margin: 0; padding: 0; border: 0; background: rgb(23 6 26 / .72); color: var(--white);
   }
+  .language-phone summary { width: 58px; height: 44px; }
 }
 
 @media (max-width: 900px) {

@@ -48,7 +48,13 @@
     <li><a href="https://www.twitch.tv/actsangames" target="_blank" rel="me noopener" aria-label="Twitch (opens in a new tab)" title="Twitch"><svg aria-hidden="true"><use href="assets/social.svg#twitch"/></svg></a></li>
     <li><a href="https://www.linkedin.com/company/actsangames" target="_blank" rel="me noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg aria-hidden="true"><use href="assets/social.svg#linkedin"/></svg></a></li>
   </ul>
-  <a class="language" href="pt" lang="pt-BR" hreflang="pt-BR" aria-label="PT: versão em português">PT</a>
+  <details class="language">
+    <summary aria-label="Language: English"><img src="assets/flag-us.svg" width="30" height="20" alt=""></summary>
+    <ul>
+      <li><a href="./" lang="en" hreflang="en" aria-current="true"><img src="assets/flag-us.svg" width="30" height="20" alt="">English</a></li>
+      <li><a href="pt" lang="pt-BR" hreflang="pt-BR"><img src="assets/flag-br.svg" width="30" height="20" alt="">Português</a></li>
+    </ul>
+  </details>
 </header>
 
 <main>
@@ -56,7 +62,13 @@
 
   <!-- The games come from js/games.js -->
   <section class="hero" id="featured" aria-roledescription="carousel" aria-label="Featured games">
-    <a class="language language-phone" href="pt" lang="pt-BR" hreflang="pt-BR" aria-label="PT: versão em português">PT</a>
+    <details class="language language-phone">
+      <summary aria-label="Language: English"><img src="assets/flag-us.svg" width="30" height="20" alt=""></summary>
+      <ul>
+        <li><a href="./" lang="en" hreflang="en" aria-current="true"><img src="assets/flag-us.svg" width="30" height="20" alt="">English</a></li>
+        <li><a href="pt" lang="pt-BR" hreflang="pt-BR"><img src="assets/flag-br.svg" width="30" height="20" alt="">Português</a></li>
+      </ul>
+    </details>
     <div class="stage">
       <button class="arrow prev" type="button" aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button>
       <button class="arrow next" type="button" aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button>
@@ -135,5 +147,6 @@
 
 <script src="js/games.js"></script>
 <script src="js/carousel.js"></script>
+<script src="js/language.js"></script>
 </body>
 </html>
