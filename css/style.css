@@ -52,7 +52,7 @@ img { display: block; max-width: 100%; height: auto; }
 .header-social a:hover { background: var(--ink); color: var(--pink); }
 .header-social svg { width: 20px; height: 20px; fill: currentColor; }
 
-/* Flag of the current language; opens the list. In the header, or over the hero on small screens */
+/* Flag of the current language; opens the list. In the header, or beside the footer's social icons on small screens */
 .language { position: relative; margin-left: -2px; padding-left: 10px; border-left: 2px solid var(--ink); }
 .language summary { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 4px; cursor: pointer; list-style: none; }
 .language summary::-webkit-details-marker { display: none; }
@@ -63,10 +63,8 @@ img { display: block; max-width: 100%; height: auto; }
 .language li a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px 0 12px; color: var(--white); font: 700 17px/1 var(--display); white-space: nowrap; text-decoration: none; }
 .language li a:hover, .language li a[aria-current] { background: var(--pink); color: var(--ink); }
 .language li a:focus-visible { outline-color: var(--white); outline-offset: -4px; }
-.language-phone { display: none; }
 
 /* ---- Hero ---- */
-.hero { position: relative; }
 .hero, .games { background: var(--ink); color: var(--white); }
 .hero :focus-visible, .games :focus-visible { outline-color: var(--white); }
 .stage { position: relative; height: var(--hero-height); min-height: 460px; overflow: hidden; touch-action: pan-y; }
@@ -220,10 +218,17 @@ body :not(.ready) > .stage > .arrow { display: none; }
 
 .social { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-bottom: 14px; }
 .social p { font: 700 clamp(20px, 2vw, 28px)/1.2 var(--display); }
-.social ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 0 -10px; padding: 0; list-style: none; }
-.social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); transition: background-color .15s, color .15s; }
-.social a:hover { background: var(--ink); color: var(--blush); }
+.social > ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 0 -10px; padding: 0; list-style: none; }
+.social > ul a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); transition: background-color .15s, color .15s; }
+.social > ul a:hover { background: var(--ink); color: var(--blush); }
 .social svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* Here the list opens upwards */
+.language-footer { margin-left: auto; padding: 0; border: 0; }
+.language-footer summary { height: 44px; padding: 0 0 0 10px; }
+.language-footer summary::after { margin-top: 4px; transform: rotate(225deg); }
+.language-footer[open] summary::after { margin-top: -4px; transform: rotate(45deg); }
+.language-footer ul { z-index: 3; top: auto; bottom: calc(100% + 6px); }
 
 .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
@@ -255,11 +260,6 @@ body :not(.ready) > .stage > .arrow { display: none; }
 @media (min-width: 1001px) { .social { display: none; } }
 @media (max-width: 1000px) {
   .header-social, .header .language { display: none; }
-  .language-phone {
-    display: block; position: absolute; z-index: 3; top: calc(var(--header-wave-height) + 8px); right: var(--edge);
-    margin: 0; padding: 0; border: 0; background: rgb(23 6 26 / .72); color: var(--white);
-  }
-  .language-phone summary { width: 58px; height: 44px; }
 }
 
 @media (max-width: 900px) {
@@ -272,8 +272,8 @@ body :not(.ready) > .stage > .arrow { display: none; }
   body { font-size: 17px; }
   .brand { gap: 10px; }
   .brand-name { display: none; }
-  .social ul { gap: 0; }
-  .social a { width: min(44px, 11.6vw); }
+  .social > ul { order: 1; gap: 0; }
+  .social > ul a { width: min(44px, 11.6vw); }
   .menu a { font-size: min(16px, 3.6vw); }
   .slide {
     --logo-x: var(--phone-logo-x, var(--game-logo-x));
