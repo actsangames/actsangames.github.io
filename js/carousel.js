@@ -8,7 +8,6 @@
   const stage = hero.querySelector(".stage");
   const tabs = hero.querySelector(".tabs");
   const status = hero.querySelector(".status");
-  const toggle = hero.querySelector(".toggle");
   const list = document.querySelector(".game-list");
 
   // Start with the still picture for people who ask for less motion or data.
@@ -45,6 +44,8 @@
     logoMaxHeight: "logo-max-height", buttonX: "button-x", buttonY: "button-y",
   };
 
+  const PAUSE_ICONS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="icon-play" d="M7 3.5v17L21 12z"/></svg>';
+
   const slides = games.map((game, i) => {
     const slide = make("div", "slide");
     slide.setAttribute("role", "group");
@@ -69,7 +70,13 @@
     const link = newTab(make("a", "game-button", game.button), game.steam, `${game.button} ${game.name} on Steam`);
     link.append(make("span", "steam"));
     const trailer = newTab(make("a", "trailer-button", "Watch trailer"), game.trailer, `Watch trailer: ${game.name} on YouTube`);
-    actions.append(link, trailer);
+    const toggle = make("button", "toggle");
+    toggle.type = "button";
+    toggle.innerHTML = PAUSE_ICONS;
+    toggle.addEventListener("click", () => setVideo(!wantVideo));
+    const extras = make("div", "extras");
+    extras.append(trailer, toggle);
+    actions.append(link, extras);
 
     slide.append(media, title, actions);
     stage.append(slide);
@@ -95,7 +102,7 @@
     item.append(card);
     list.append(item);
 
-    return { slide, media, poster, logo, link, tab };
+    return { slide, media, poster, logo, link, toggle, tab };
   });
 
   /* ---- Video: only the active slide ever has one ---- */
@@ -129,7 +136,7 @@
   }
 
   function updateToggle() {
-    toggle.setAttribute("aria-label", wantVideo ? "Pause video" : "Play video");
+    for (const { toggle } of slides) toggle.setAttribute("aria-label", wantVideo ? "Pause video" : "Play video");
     hero.classList.toggle("paused", !wantVideo);
   }
 
@@ -165,6 +172,7 @@
     const next = wrap(index);
     if (next === current) return;
     const old = slides[current];
+    const onToggle = old && old.toggle === document.activeElement;
     const keepFocus = old && old.slide.contains(document.activeElement);
     if (old) {
       old.slide.classList.remove("active");
@@ -174,18 +182,17 @@
     }
     removeVideo();
     current = next;
-    const { slide, link, tab } = slides[current];
+    const { slide, link, toggle, tab } = slides[current];
     loadPictures(current);
     slide.classList.add("active");
     slide.inert = false;
     tab.setAttribute("aria-current", "true");
-    if (keepFocus) link.focus({ preventScroll: true });
+    if (keepFocus) (onToggle ? toggle : link).focus({ preventScroll: true });
     play();
   }
 
   hero.querySelector(".prev").addEventListener("click", () => show(current - 1));
   hero.querySelector(".next").addEventListener("click", () => show(current + 1));
-  toggle.addEventListener("click", () => setVideo(!wantVideo));
 
   hero.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -208,7 +215,7 @@
 
   stage.addEventListener("pointerdown", (event) => {
     swiped = false;
-    if (event.pointerType === "mouse" || !event.isPrimary || event.target.closest("button")) return;
+    if (event.pointerType === "mouse" || !event.isPrimary || event.target.closest(".arrow")) return;
     if (finishSwipe) finishSwipe();
     loadPictures(wrap(current - 1));
     loadPictures(wrap(current + 1));

@@ -94,17 +94,19 @@ img { display: block; max-width: 100%; height: auto; }
 .trailer-button:hover { background: var(--white); color: var(--ink); }
 
 .arrow, .toggle {
-  position: absolute; z-index: 2; display: none; place-items: center; padding: 0; border: 0; cursor: pointer;
+  display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
   background: rgb(23 6 26 / .72); color: var(--white); transition: background-color .15s, color .15s;
 }
-.ready .arrow, .ready .toggle { display: grid; }
 .arrow:hover, .toggle:hover { background: var(--pink); color: var(--ink); }
 .arrow:focus-visible, .toggle:focus-visible { outline-offset: -5px; }
-.arrow { top: var(--arrow-y); width: var(--arrow-width); height: 84px; transform: translateY(-50%); }
+.arrow { position: absolute; z-index: 2; top: var(--arrow-y); width: var(--arrow-width); height: 84px; transform: translateY(-50%); }
+/* Without JavaScript there is nothing to page through. */
+body :not(.ready) > .stage > .arrow { display: none; }
 .prev { left: 0; }
 .next { right: 0; }
 .arrow svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; }
-.toggle { right: var(--pause-right); bottom: var(--pause-bottom); width: 52px; height: 52px; border-radius: 50%; }
+.extras { display: flex; gap: 8px; }
+.toggle { width: 52px; min-height: 48px; background: rgb(23 6 26 / .82); }
 .toggle svg { width: 24px; height: 24px; fill: currentColor; }
 .icon-play, .paused .icon-pause { display: none; }
 .paused .icon-play { display: inline; }

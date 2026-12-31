@@ -30,8 +30,6 @@
   /* --- Hero controls ----------------------------------------------------- */
   --arrow-y: 50%;                 /* height of the side arrows               */
   --arrow-width: clamp(40px, 4.6vw, 60px);
-  --pause-right: 24px;            /* pause button, from the right edge       */
-  --pause-bottom: 24px;           /* pause button, from the bottom edge      */
 
   /* --- Publishing section ------------------------------------------------ */
   --services-text-size: clamp(36px, 5vw, 96px);   /* MARKETING, PR, PORTS... */
@@ -67,8 +65,6 @@
 
     --arrow-y: 30%;
     --arrow-width: 40px;
-    --pause-right: 6%;
-    --pause-bottom: 20px;
 
     --services-text-size: 6.9vw;
     --mascot-size: 29vw;
