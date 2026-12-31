@@ -169,7 +169,7 @@ body :not(.ready) > .stage > .arrow { display: none; }
 .no-script { margin-top: 24px; }
 
 /* ---- Publishing ---- */
-.publishing { position: relative; padding: 88px var(--edge) 120px; }
+.publishing { position: relative; padding: 88px var(--edge) calc(var(--about-wave-height) + 48px); }
 .section-title { font: 700 26px/1.2 var(--display); }
 .services {
   position: relative; list-style: none; padding: 0; margin: 20px 0 72px;
@@ -183,9 +183,10 @@ body :not(.ready) > .stage > .arrow { display: none; }
 
 /* ---- About ---- */
 .about {
-  position: relative; background: var(--plum); color: var(--white); padding: 150px var(--edge) calc(var(--footer-waves-height) + 40px);
-  clip-path: polygon(0 0, 62% 56px, 100% 0, 100% 100%, 0 100%); margin-top: -56px;
+  position: relative; background: var(--plum); color: var(--white); padding: 72px var(--edge) calc(var(--footer-waves-height) + 40px);
 }
+/* The wave above About rises over the end of Publishing. */
+.about::before { content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--about-wave-height); background: url("../assets/waves-about.svg") 0 0 / 100% 100% no-repeat; pointer-events: none; }
 .about::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: var(--footer-waves-height); background: url("../assets/waves-footer.svg") 0 0 / 100% 100% no-repeat; }
 .about .section-title { color: var(--blush); }
 .about p { max-width: 34em; margin-top: 18px; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.5; }
@@ -256,10 +257,10 @@ body :not(.ready) > .stage > .arrow { display: none; }
   .games { padding: 64px var(--edge) 72px; }
   .game-list { grid-template-columns: 1fr; gap: 16px; }
   .card { aspect-ratio: 16 / 10; }
-  .publishing { padding: 56px var(--edge) 104px; }
+  .publishing { padding: 56px var(--edge) calc(var(--about-wave-height) + 36px); }
   .services { margin-bottom: 48px; }
   .contacts dd { font-size: min(22px, 5.6vw); }
-  .about { padding: 110px var(--edge) calc(var(--footer-waves-height) + 16px); }
+  .about { padding: 44px var(--edge) calc(var(--footer-waves-height) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
